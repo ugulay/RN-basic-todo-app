@@ -158,20 +158,31 @@ test('deleting returns home with undo', async () => {
   expect(await repo.list()).toEqual([]);
 });
 
-test('tapping the star does not put older text back over new typing', async () => {
-  const { view, repo, id } = await openTask(async (r, tid) => {
-    await r.saveText(tid, { title: 'fayans', note: 'Hello' });
-    await r.addSubtask(tid, 'ölç');
-  });
-  fireEvent.changeText(view.getByLabelText('Add a note'), 'Hello world');
-  fireEvent.changeText(view.getByDisplayValue('ölç'), 'ölç ve yaz');
+// Android copies `defaultValue` into the field whenever it or the text style
+// changes. A change while typing drops letters; an old value loses text.
+test('the value given to a field stays the same while typing, saving and starring', async () => {
+  const { view, repo, id } = await openTask();
+  const note = () => view.getByLabelText('Add a note');
+  const given = note().props.defaultValue;
+  fireEvent.changeText(note(), 'Hello');
+  expect(note().props.defaultValue).toBe(given);
+  await waitFor(async () => expect((await repo.get(id))?.note).toBe('Hello'));
+  fireEvent.changeText(note(), 'Hello world');
   await act(async () => fireEvent.press(view.getByLabelText('Important')));
   await waitFor(async () => expect((await repo.get(id))?.important).toBe(true));
   await act(async () => {});
-  expect(view.getByLabelText('Add a note').props.defaultValue).toBe(
-    'Hello world',
-  );
-  expect(view.getByDisplayValue('ölç ve yaz')).toBeTruthy();
+  expect(note().props.defaultValue).toBe(given);
+});
+
+test('a style change gives the field the text typed last', async () => {
+  const { view } = await openTask(async (r, tid) => {
+    await r.addSubtask(tid, 'ölç');
+  });
+  const field = () => view.getByLabelText('Step');
+  fireEvent.changeText(field(), 'ölç ve yaz');
+  expect(field().props.defaultValue).toBe('ölç');
+  await act(async () => fireEvent.press(view.getByLabelText('Mark done: ölç')));
+  await waitFor(() => expect(field().props.defaultValue).toBe('ölç ve yaz'));
 });
 
 test('starring and then completing gives and takes the same XP', async () => {

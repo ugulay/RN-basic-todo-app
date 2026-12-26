@@ -34,6 +34,7 @@ import {
 } from '../attachments/files';
 import { Checkbox } from '../components/Checkbox';
 import { Chip } from '../components/Chip';
+import { DraftInput } from '../components/DraftInput';
 import { IconButton } from '../components/IconButton';
 import { ImageGrid } from '../components/ImageGrid';
 import { KeyboardAvoider } from '../components/KeyboardAvoider';
@@ -77,8 +78,7 @@ export function TaskScreen() {
   const [newStep, setNewStep] = useState('');
   const newStepInput = useRef<TextInput>(null);
   // Text lives outside React state: re-rendering a very long note on every
-  // key press would make typing lag. The fields always get the draft, never
-  // the stored text: Android puts it in the field on some re-renders.
+  // key press would make typing lag. See DraftInput.
   const draft = useRef<Draft>({ title: '', note: '', steps: {}, newStep: '' });
 
   const refresh = useCallback(
@@ -314,13 +314,13 @@ export function TaskScreen() {
               title={taskTitle(task.title)}
               onChange={done => toggleDone(id, done).then(refresh)}
             />
-            <TextInput
+            <DraftInput
               accessibilityLabel={t('title_placeholder')}
               style={styles.title}
               multiline
               scrollEnabled={false}
               submitBehavior="blurAndSubmit"
-              defaultValue={draft.current.title}
+              readDraft={() => draft.current.title}
               onChangeText={title => edit({ title })}
               placeholder={t('title_placeholder')}
               placeholderTextColor={colors.mute}
@@ -376,13 +376,13 @@ export function TaskScreen() {
             />
           )}
 
-          <TextInput
+          <DraftInput
             accessibilityLabel={t('note_placeholder')}
             style={styles.note}
             multiline
             scrollEnabled={false}
             textAlignVertical="top"
-            defaultValue={draft.current.note}
+            readDraft={() => draft.current.note}
             onChangeText={note => edit({ note })}
             placeholder={t('note_placeholder')}
             placeholderTextColor={colors.mute}
@@ -402,12 +402,13 @@ export function TaskScreen() {
                   repo.updateSubtask(step.id, { done }).then(refresh)
                 }
               />
-              <TextInput
+              <DraftInput
                 style={[styles.stepText, step.done && styles.stepDone]}
                 multiline
                 scrollEnabled={false}
                 submitBehavior="blurAndSubmit"
-                defaultValue={draft.current.steps[step.id] ?? step.title}
+                accessibilityLabel={t('step')}
+                readDraft={() => draft.current.steps[step.id] ?? step.title}
                 onChangeText={title =>
                   edit({ steps: { ...draft.current.steps, [step.id]: title } })
                 }
