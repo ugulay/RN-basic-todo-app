@@ -1,7 +1,7 @@
 # Privacy Policy / Gizlilik Politikası
 
 **App:** BasicNotes
-**Last updated / Son güncelleme:** 2026-06-13
+**Last updated / Son güncelleme:** 2026-12-26
 
 ---
 
@@ -20,11 +20,14 @@ your data stays on your device.
 
 The only data the app works with is the content you create yourself:
 
-- **Tasks / notes** — the text of each to-do item, its creation/update date,
-  and its status flags (completed, important).
+- **Tasks / notes** — titles, notes, steps, due dates, creation and update
+  times, and status flags (completed, important).
+- **Photos you add** — a copy of each photo you pick or take for a task. The
+  original in your gallery is not changed.
+- **Progress** — your streak, points, badges and daily goal.
 
-This data is stored **locally on your device** using on-device storage
-(MMKV). It is never sent to us or to any third party. We do not operate any
+This data is stored **locally on your device**, in the app's private storage
+(a SQLite database, image files and MMKV). It is never sent to us or to any third party. We do not operate any
 server or backend, and we have no way to access your data.
 
 ### Information We Do **Not** Collect
@@ -33,33 +36,36 @@ server or backend, and we have no way to access your data.
   identifier.
 - We do not use analytics, advertising, tracking, or crash-reporting SDKs.
 - We do not collect your name, location, contacts, or device identifiers.
-- We do not transmit your tasks over the network.
+- We do not transmit your tasks or photos over the network.
 
 ### Device Permissions
 
-The app may request the following permissions for its features:
-
 - **Internet (Android `INTERNET`)** — declared by the platform/build tooling;
   the app does not use it to send your tasks anywhere.
-- **Vibrate (Android `VIBRATE`)** — used for haptic/notification feedback.
-- **Run at startup (Android `RECEIVE_BOOT_COMPLETED`)** — used to restore
-  scheduled local reminders after the device restarts.
-- **Notifications** — used to show local reminders. These notifications are
-  generated on your device and are not sent through any external service.
+- **Photos** — the app opens the system photo picker and receives
+  only the photos you select. It does not ask for access to your gallery.
+- **Camera** — when you tap "Take a photo", the app opens your device's camera
+  and receives the picture you take.
 
 ### Sharing Your Data
 
-You remain in full control of your data. The app only shares a task's text
-when **you** explicitly tap the "Share" action, which opens your device's
+You remain in full control of your data. The app only shares a task's
+title, note and steps when **you** explicitly tap the "Share" action, which opens your device's
 native share sheet so you can choose where to send it. The app itself never
 shares your data automatically.
 
 ### Data Retention and Deletion
 
-Because all data is stored locally, you can delete it at any time by deleting
-individual tasks within the app, or by clearing the app's data / uninstalling
-the app from your device. Uninstalling the app removes all of your stored
-tasks.
+Deleted tasks and their photos stay in "Deleted" for 30 days so that you can
+restore them. After that the app removes them permanently. You can also remove
+them yourself at once with "Delete forever".
+
+If you used a version before 4.0, the app keeps the earlier copy of your tasks
+on your device as a safeguard. That copy of a task is removed when the task is
+deleted permanently.
+
+You can delete everything at any time by clearing the app's data or
+uninstalling the app. Uninstalling removes all of your tasks and photos.
 
 ### Children's Privacy
 
@@ -92,11 +98,14 @@ verileriniz cihazınızda kalır.
 
 Uygulamanın işlediği tek veri, sizin oluşturduğunuz içeriktir:
 
-- **Görevler / notlar** — her yapılacak öğesinin metni, oluşturulma/güncellenme
-  tarihi ve durum bilgileri (tamamlandı, önemli).
+- **Görevler / notlar** — başlıklar, notlar, adımlar, tarihler, oluşturulma ve
+  güncellenme zamanları ve durum bilgileri (tamamlandı, önemli).
+- **Eklediğiniz fotoğraflar** — bir görev için seçtiğiniz ya da çektiğiniz her
+  fotoğrafın bir kopyası. Galerinizdeki asıl fotoğraf değişmez.
+- **İlerleme** — seriniz, puanlarınız, rozetleriniz ve günlük hedefiniz.
 
-Bu veriler, cihaz içi depolama (MMKV) kullanılarak **cihazınızda yerel olarak**
-saklanır. Bize veya herhangi bir üçüncü tarafa asla gönderilmez. Herhangi bir
+Bu veriler **cihazınızda yerel olarak**, uygulamanın özel depolama alanında
+(SQLite veritabanı, görsel dosyaları ve MMKV) saklanır. Bize veya herhangi bir üçüncü tarafa asla gönderilmez. Herhangi bir
 sunucu veya arka uç işletmiyoruz ve verilerinize erişme imkânımız yoktur.
 
 ### Toplamadığımız Bilgiler
@@ -105,37 +114,39 @@ sunucu veya arka uç işletmiyoruz ve verilerinize erişme imkânımız yoktur.
   etmeyiz.
 - Analitik, reklam, takip veya çökme raporlama araçları (SDK) kullanmayız.
 - Adınızı, konumunuzu, kişilerinizi veya cihaz tanımlayıcılarınızı toplamayız.
-- Görevlerinizi ağ üzerinden iletmeyiz.
+- Görevlerinizi ve fotoğraflarınızı ağ üzerinden iletmeyiz.
 
 ### Cihaz İzinleri
-
-Uygulama, özellikleri için aşağıdaki izinleri isteyebilir:
 
 - **İnternet (Android `INTERNET`)** — platform/derleme araçları tarafından
   tanımlanır; uygulama bunu görevlerinizi herhangi bir yere göndermek için
   kullanmaz.
-- **Titreşim (Android `VIBRATE`)** — dokunsal/bildirim geri bildirimi için
-  kullanılır.
-- **Başlangıçta çalıştırma (Android `RECEIVE_BOOT_COMPLETED`)** — cihaz yeniden
-  başlatıldıktan sonra planlanmış yerel hatırlatıcıları geri yüklemek için
-  kullanılır.
-- **Bildirimler** — yerel hatırlatıcıları göstermek için kullanılır. Bu
-  bildirimler cihazınızda oluşturulur ve herhangi bir harici hizmet üzerinden
-  gönderilmez.
+- **Fotoğraflar** — uygulama sistemin fotoğraf seçicisini açar ve
+  yalnızca seçtiğiniz fotoğrafları alır. Galerinize erişim izni istemez.
+- **Kamera** — "Fotoğraf çek" seçeneğine dokunduğunuzda uygulama cihazınızın
+  kamerasını açar ve çektiğiniz fotoğrafı alır.
 
 ### Verilerinizin Paylaşılması
 
 Verileriniz üzerinde tam kontrole sahipsiniz. Uygulama, yalnızca **siz**
-açıkça "Paylaş" işlemine dokunduğunuzda bir görevin metnini paylaşır; bu işlem,
+açıkça "Paylaş" işlemine dokunduğunuzda bir görevin başlığını, notunu ve
+adımlarını paylaşır; bu işlem,
 nereye göndereceğinizi seçebilmeniz için cihazınızın yerel paylaşım menüsünü
 açar. Uygulama hiçbir zaman verilerinizi otomatik olarak paylaşmaz.
 
 ### Verilerin Saklanması ve Silinmesi
 
-Tüm veriler yerel olarak saklandığından, uygulama içindeki görevleri tek tek
-silerek veya uygulamanın verilerini temizleyerek / uygulamayı cihazınızdan
-kaldırarak verilerinizi istediğiniz zaman silebilirsiniz. Uygulamanın
-kaldırılması, saklanan tüm görevlerinizi siler.
+Silinen görevler ve fotoğrafları, geri alabilmeniz için 30 gün "Silinenler"
+bölümünde kalır. Sonra uygulama bunları kalıcı olarak siler. "Kalıcı sil" ile
+hemen de silebilirsiniz.
+
+4.0 öncesi bir sürüm kullandıysanız uygulama, görevlerinizin eski kopyasını
+güvence olarak cihazınızda tutar. Bir görev kalıcı olarak silindiğinde eski
+kopyası da silinir.
+
+Uygulamanın verilerini temizleyerek ya da uygulamayı kaldırarak her şeyi
+istediğiniz zaman silebilirsiniz. Uygulamanın kaldırılması tüm görevlerinizi ve
+fotoğraflarınızı siler.
 
 ### Çocukların Gizliliği
 

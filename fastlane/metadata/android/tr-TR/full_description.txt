@@ -1,30 +1,35 @@
-BasicNotes; ücretsiz, gizli ve sade bir yapılacaklar listesi — artık görevleri tamamlamayı keyifli hâle getiren seriler, XP ve başarımlarla.
+BasicNotes, yapılacaklar listesi ile not defterini tek yerde toplar. Aklına geleni hemen yaz, altına uzun bir not ekle, fotoğrafını çek, işi adımlara böl. Hesap açman gerekmez, reklam görmezsin, internet olmadan da çalışır.
 
-Hesap yok. Reklam yok. Takip yok. Her şey cihazınızda kalır.
+GÜNÜN TEK BAKIŞTA
+• Görevler Gecikmiş, Bugün, Yaklaşan ve Tarihsiz olarak sıralanır
+• Son yedi günün halkaları hedefini tutturduğun günleri gösterir
+• Kaydırarak tamamla ya da sil, yanlışlıkla silersen geri al
+• Birden çok görevi seçip birlikte tamamla ya da sil
 
-★ İSTİKRARINI KORU
-• 🔥 Günlük seri — günde en az bir görev bitir, seriyi canlı tut
-• 🎯 Günlük hedef halkası — hedefini belirle, doluşunu izle
-• ⭐ XP ve seviyeler — her görevden puan kazan, seviye atla
-• 🏆 Başarım rozetleri — açılacak 8 kilometre taşı
-• 📊 İstatistikler — güncel ve en iyi seri, seviye ilerlemesi ve son 7 gün grafiği
+HER GÖREV BİR NOT SAYFASI
+• Uzun notlar: tarif, toplantı notu, ders notu, alışveriş listesi
+• Her göreve 10 fotoğrafa kadar: fiş, fatura, plan, ürün etiketi
+• İşaretlenebilir adımlarla kontrol listesi
+• Tarih ve önem işareti
+• Yazdıkların sen yazarken kaydedilir
 
-★ İŞLERİNİ HALLET
-• Görev ekle, düzenle, tamamla ve sil — saniyeler içinde
-• Önemli görevleri yıldızla, en üstte tut
-• Filtreler: Tümü, Aktif, Tamamlanan, Önemli
-• Çoklu seçim ile toplu tamamla veya sil
-• Kaydırarak tamamla veya kaldır
-• Görevi istediğin uygulamayla paylaş
+ARADIĞINI BUL
+• Başlıklarda, notlarda ve adımlarda arama
+• Türkçe harflerle ya da harfsiz ara: "sut" yaz, "süt" çıksın
+• Önemli, fotoğraflı ve tamamlanmış görevleri süz
 
-★ TASARIMI GEREĞİ GİZLİ
-• %100 çevrimdışı — internet gerekmez
-• Kayıt yok, e-posta yok, bulut yok
-• Analiz yok, reklam yok, veri toplama yok
-• Açık kaynak
+SERİNİ SÜRDÜR
+• Her gün en az bir görev bitir, günlük serin uzasın
+• Kendi günlük hedefini belirle
+• XP kazan, seviye atla, 8 rozeti aç
 
-★ ŞIK VE HIZLI
-• Sade, koyu Material teması
-• Türkçe ve İngilizce
+NOTLARIN SENDE KALIR
+• Görevlerin, notların ve fotoğrafların telefonunda saklanır
+• Üyelik, reklam ve izleme yok
+• Silinen görevler 30 gün boyunca Silinenler sayfasında bekler
+• Açık kaynak kodlu
 
-Yapılacaklar listeni gerçekten keyif alacağın bir günlük alışkanlığa dönüştür. BasicNotes'u indir, serine bugün başla.
+AÇIK VE KOYU TEMA
+Telefonunun temasına uyar ya da senin seçtiğin temada kalır. Türkçe ve İngilizce.
+
+Daha önceki bir sürümü mü kullanıyordun? Güncellediğinde görevlerin, serin ve rozetlerin yeni sürüme taşınır.

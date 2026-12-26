@@ -1,70 +1,32 @@
-# Play Store ASO — BasicNotes
+# Play Store ASO: BasicNotes 4.0
 
-Listing copy for `com.basicnotes`, optimized for the new streak/XP/stats positioning.
-Canonical text lives in `fastlane/metadata/android/<locale>/` (auto-uploadable via fastlane `supply` or Gradle Play Publisher). This doc adds rationale, limits, and keyword strategy.
+Listing text lives in `fastlane/metadata/android/<locale>/`. This file explains the choices.
 
 ## Positioning
 
-Shift from "simple todo" → **"the to-do list that becomes a habit"** — gamified (streaks/XP/badges) + privacy-first (offline, no ads, no account). Those two angles differentiate against Todoist/TickTick/Microsoft To Do (cloud, accounts, paywalls).
+4.0 is a to-do list and a notebook in one: each task has a long note, photos and steps. Streaks and privacy (offline, no account, no ads) set it apart from cloud to-do apps.
 
-## Field limits (Google Play)
+## Fields
 
 | Field | Limit | EN | TR |
 |---|---|---|---|
-| App title | 30 | `BasicNotes: To-Do & Streaks` (27) | `BasicNotes: Görev & Seri` (24) |
-| Short description | 80 | 75 chars | 72 chars |
-| Full description | 4000 | ~1.4k | ~1.5k |
-| Release notes | 500/lang | see `changelogs/4.txt` | see `changelogs/4.txt` |
+| Title | 30 | `BasicNotes: To-Do List & Notes` (30) | `BasicNotes: Not, Yapılacaklar` (29) |
+| Short description | 80 | 74 | 78 |
+| Full description | 4000 | about 1.4k | about 1.5k |
+| Release notes | 500 | `changelogs/5.txt` | `changelogs/5.txt` |
 
-> Google Play has **no keyword field** — ranking comes from the title, short description, and full description. Weave keywords naturally there (don't keyword-stuff; Play penalizes it).
+Google Play has no keyword field; search uses the title, short and full description.
 
-## Title A/B candidates
+- **Title:** 3.x used "Streaks" and "Seri", which describe a feature rather than what people search for. 4.0 names the two product categories instead.
+- **Keywords in the text (EN):** to-do list, notes, checklist, tasks, due date, photos, shopping list, meeting notes, streak, daily goal, offline, no ads.
+- **Keywords in the text (TR):** yapılacaklar listesi, not defteri, görev, kontrol listesi, alışveriş listesi, ders notu, fotoğraflı not, günlük seri, günlük hedef, çevrimdışı, reklamsız.
+- **Not promised:** reminders, backup and sync, because the app does not have them.
+- Google's metadata policy: no ranking or price claims, no keyword lists, no call to action on pictures.
 
-EN:
-1. `BasicNotes: To-Do & Streaks` ← current (habit hook)
-2. `BasicNotes: To-Do List & XP`
-3. `BasicNotes – Habit To-Do List`
+## Pictures
 
-TR:
-1. `BasicNotes: Görev & Seri` ← current
-2. `BasicNotes: Yapılacaklar` (strongest single keyword)
-3. `BasicNotes – Alışkanlık & Görev`
+Phone screenshots, 1080x1920 (9:16, the ratio Play asks for) with a short headline, five per language, in this order: home, task page, search, progress, dark home. All sample content and photos are made up for the listing. Feature graphic: 1024x500, source in `feature-graphic/`.
 
-Test one variable at a time in Play Console **Store listing experiments** (50/50, ≥7 days, watch install conversion).
+## After release
 
-## Keyword targets (work into the copy, not a list)
-
-**EN:** to-do list, todo, task manager, checklist, habit tracker, streak, daily planner, productivity, daily goals, reminders, get things done, offline, private, no ads, open source.
-
-**TR:** yapılacaklar listesi, görev yöneticisi, görev takip, alışkanlık takibi, seri, günlük plan, üretkenlik, hatırlatıcı, çevrimdışı, gizli, reklamsız, açık kaynak.
-
-## Short descriptions
-
-- **EN (75):** `Free, private to-do list with streaks, XP & daily goals. No ads, no sign-up.`
-- **TR (72):** `Ücretsiz, gizli yapılacaklar listesi. Seri, XP, günlük hedef. Reklamsız.`
-
-The short description is the single highest-leverage ASO field — front-load the strongest keyword + the differentiator. Both lead with free/private + the new gamification terms.
-
-## Full descriptions
-
-See `fastlane/metadata/android/en-US/full_description.txt` and `tr-TR/full_description.txt`. Structure: one-line hook → privacy promise → ★ STAY ON TRACK (gamification) → ★ GET THINGS DONE (core) → ★ PRIVATE BY DESIGN → ★ BEAUTIFUL & FAST → CTA. First 2 lines matter most (shown before "read more").
-
-## Creative / visual asset checklist (update for this release)
-
-- [ ] **Feature graphic** (1024×500) — show the streak 🔥 + goal ring + "Build the habit".
-- [ ] **Screenshots** (≥4, phone) — reshoot to include: new header, a filled goal ring / perfect day, the Stats screen (chart + level), the badge grid + unlock toast. Add short captions ("Keep your streak", "Level up", "See your progress").
-- [ ] **Promo/short video** (optional) — 15–30s of completing tasks → streak climbs → badge unlock.
-- [ ] App icon unchanged.
-
-## What's new (release notes)
-
-EN/TR in `changelogs/4.txt` (versionCode 4). Keep ≤500 chars, lead with the headline feature (streaks).
-
-## Uploading the metadata
-
-```bash
-# fastlane supply (reads fastlane/metadata/android/**)
-fastlane supply --aab android/app/build/outputs/bundle/release/app-release.aab \
-  --metadata_path fastlane/metadata/android --skip_upload_images true
-```
-Or wire Gradle Play Publisher (`com.github.triplet.play`) to read the same tree. Start on the **internal testing** track, verify the listing, then promote.
+Compare store listing conversion for the 28 days before and after. Later title tests go one at a time through Play Console store listing experiments.

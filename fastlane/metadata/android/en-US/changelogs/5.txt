@@ -1,0 +1,7 @@
+BasicNotes has a new design.
+• Every task has its own page: long note, up to 10 photos, steps and a date
+• Tasks are sorted into Overdue, Today and Upcoming
+• Search titles, notes and steps
+• Light and dark theme
+• Undo, and Deleted keeps tasks for 30 days
+Your existing tasks, streak and badges move to the new version.

@@ -1,0 +1,7 @@
+BasicNotes baştan tasarlandı.
+• Her görevin kendi sayfası var: uzun not, 10 fotoğrafa kadar, adımlar ve tarih
+• Görevler Gecikmiş, Bugün ve Yaklaşan olarak sıralanıyor
+• Başlık, not ve adımlarda arama
+• Açık ve koyu tema
+• Geri alma ve 30 günlük Silinenler
+Mevcut görevlerin, serin ve rozetlerin yeni sürüme taşınır.

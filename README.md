@@ -15,18 +15,18 @@ BasicNotes, günlük görevlerinizi kolayca yönetmenizi sağlayan modern ve aç
 -   **📊 İstatistik Ekranı:** Güncel ve en iyi seri, seviye ilerlemesi ve son 7 günlük tamamlama grafiği.
 
 ### ✅ Görev Yönetimi
--   **Görevler:** Saniyeler içinde ekleme, düzenleme, tamamlama ve silme.
--   **Önceliklendirme:** Önemli görevleri yıldızlayıp en üstte tutma.
--   **Filtreler:** Tümü, Aktif, Tamamlanan, Önemli.
--   **Çoklu Seçim:** Birden fazla görevi toplu tamamlama veya silme.
--   **Kaydırma Hareketleri:** Tamamlamak veya silmek için sezgisel kaydırma.
+-   **Görev Sayfası:** Her görevde uzun not, en fazla 10 fotoğraf, işaretlenebilir adımlar ve tarih.
+-   **Ana Ekran:** Gecikmiş, Bugün, Yaklaşan, Tarihsiz ve Tamamlanan bölümleri; son yedi günün hedef halkaları.
+-   **Arama:** Başlık, not ve adımlarda arama; önemli, fotoğraflı ve tamamlanmış süzgeçleri.
+-   **Geri Alma:** Silinen görevler 30 gün Silinenler ekranında kalır.
+-   **Çoklu Seçim ve Kaydırma:** Toplu tamamlama ya da silme, kaydırarak tamamlama ya da silme.
 -   **Paylaşım:** Görev metnini başka uygulamalarla paylaşma.
 
 ### 🔒 Gizlilik ve Tasarım
--   **%100 Çevrimdışı:** Tüm veriler cihazda saklanır (MMKV); internet, hesap veya bulut gerekmez.
+-   **%100 Çevrimdışı:** Veriler cihazda saklanır (görevler SQLite, görseller dosya, ilerleme MMKV); hesap veya bulut gerekmez.
 -   **Takip Yok:** Reklam yok, analiz yok, veri toplama yok.
 -   **Yerelleştirme:** Cihaz diline göre Türkçe ve İngilizce.
--   **Modern Arayüz:** Sade, koyu Material teması.
+-   **Açık ve Koyu Tema:** Sistem temasını izler ya da elle seçilir.
 
 ## Kullanılan Teknolojiler
 

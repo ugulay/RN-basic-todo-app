@@ -20,7 +20,12 @@ export function BadgeGrid({ unlocked }: { unlocked: string[] }) {
             accessibilityLabel={has ? name : `${name}, ${t('locked')}`}
           >
             <Text style={[styles.icon, !has && styles.locked]}>{b.icon}</Text>
-            <Text style={[styles.name, has && styles.owned]}>{name}</Text>
+            <Text
+              style={[styles.name, has && styles.owned]}
+              maxFontSizeMultiplier={1.3}
+            >
+              {name}
+            </Text>
           </View>
         );
       })}

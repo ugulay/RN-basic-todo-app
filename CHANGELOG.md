@@ -2,6 +2,23 @@
 
 All notable changes to BasicNotes are documented here.
 
+## [4.0.0] — 2026-12-26
+
+### Added
+- Every task has its own page: long note, up to 10 photos, checklist steps, due date.
+- Home groups tasks into Overdue, Today, Upcoming, No date and Completed, with rings for the last seven days.
+- Search over titles, notes and steps, with filters.
+- Light and dark theme, following the system by default.
+- Undo after deleting, and a Deleted screen that keeps tasks for 30 days.
+
+### Changed
+- Tasks are stored in SQLite and photos as files, so long text and pictures are kept reliably. Progress stays in MMKV.
+- Tasks from earlier versions are moved on first launch and checked after writing. The old copy is kept; records that cannot be read are listed under "Unreadable records" instead of being dropped.
+- Text is saved while typing.
+
+### Removed
+- Unused `VIBRATE` and `RECEIVE_BOOT_COMPLETED` permissions.
+
 ## [3.0.1] — 2026-06-13
 
 ### Added — Progress & Gamification

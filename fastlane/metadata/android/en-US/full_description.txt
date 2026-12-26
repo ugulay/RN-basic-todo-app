@@ -1,30 +1,35 @@
-BasicNotes is a free, private, and beautifully simple to-do list — now with streaks, XP, and achievements that make finishing tasks genuinely satisfying.
+BasicNotes keeps your to-do list and your notes in one place. Write a task down, add a long note, snap a photo, split the job into steps. There is no account to create, there are no ads, and it works without internet.
 
-No account. No ads. No tracking. Everything stays on your device.
+YOUR DAY AT A GLANCE
+• Tasks are sorted into Overdue, Today, Upcoming and No date
+• Rings for the last seven days show when you reached your goal
+• Swipe to complete or delete, and undo a delete made by mistake
+• Select several tasks to complete or delete them together
 
-★ STAY ON TRACK
-• 🔥 Daily streak — complete at least one task a day to keep your chain alive
-• 🎯 Daily goal ring — set a target and watch it fill
-• ⭐ XP & levels — earn points for every task and level up
-• 🏆 Achievement badges — 8 milestones to unlock
-• 📊 Stats — current & best streak, level progress, and a last-7-days chart
+EVERY TASK IS A NOTE PAGE
+• Long notes: recipes, meeting notes, study notes, shopping lists
+• Up to 10 photos per task: receipts, bills, plans, product labels
+• A checklist with steps you can tick off
+• A due date and a star for what matters
+• Your text is saved while you type
 
-★ GET THINGS DONE
-• Add, edit, complete, and delete tasks in seconds
-• Star important tasks to keep them on top
-• Filters: All, Active, Completed, Important
-• Multi-select to complete or delete in bulk
-• Swipe to complete or remove
-• Share a task to any app
+FIND IT AGAIN
+• Search titles, notes and steps
+• Accents don't matter: type "cafe" to find "café"
+• Filter important, completed and photo tasks
 
-★ PRIVATE BY DESIGN
-• 100% offline — works with no internet
-• No sign-up, no email, no cloud
-• No analytics, no ads, no data collection
+KEEP YOUR STREAK
+• Finish at least one task a day to grow your daily streak
+• Choose your own daily goal
+• Earn XP, level up and unlock 8 badges
+
+YOUR NOTES STAY WITH YOU
+• Tasks, notes and photos are stored on your phone
+• No sign-up, no ads, no tracking
+• Deleted tasks wait in Deleted for 30 days
 • Open source
 
-★ BEAUTIFUL & FAST
-• Clean Material dark theme
-• English & Turkish
+LIGHT AND DARK
+Follows your phone's theme or stays on the one you choose. English and Turkish.
 
-Turn your to-do list into a daily habit you actually enjoy. Download BasicNotes and start your streak today.
+Already using an earlier version? Your tasks, streak and badges move to the new version when you update.
