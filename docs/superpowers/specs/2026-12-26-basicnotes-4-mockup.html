@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BasicNotes 4.0 taslak ekranlar</title>
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{font-family:Roboto,system-ui,-apple-system,sans-serif;background:#d9ddd9;color:#17211c;padding:32px 24px}
+  .wall{display:flex;flex-wrap:wrap;gap:32px;justify-content:center}
+  figure{width:340px}
+  figcaption{font-size:14px;margin-bottom:10px;color:#3d4842}
+  .phone{height:720px;border-radius:32px;overflow:hidden;position:relative;background:var(--bg);color:var(--ink);
+    display:flex;flex-direction:column;border:6px solid #17211c}
+  .light{--bg:#f5f7f4;--card:#ffffff;--ink:#17211c;--mute:#5c6962;--line:#e0e5e0;--pri:#1f6b4f;--onpri:#ffffff;--soft:#dcebe3;--hot:#b8480f;--star:#a87400}
+  .dark{--bg:#101512;--card:#1a211d;--ink:#eaf0ec;--mute:#9caaa2;--line:#29322d;--pri:#74d4a8;--onpri:#0b2117;--soft:#203a2e;--hot:#ff9b63;--star:#f2c14e}
+  .body{flex:1;overflow:hidden;padding:20px 18px 0}
+  .top{display:flex;align-items:center;gap:14px}
+  .top h1{font-size:30px;font-weight:700;letter-spacing:-.6px;flex:1}
+  .sub{color:var(--mute);font-size:14px;margin-top:2px}
+  svg.i{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .week{display:flex;justify-content:space-between;margin:18px 0 6px}
+  .day{text-align:center;font-size:12px;color:var(--mute)}
+  .day.now{color:var(--ink);font-weight:700}
+  .day svg{display:block;width:36px;height:36px;margin-bottom:4px}
+  .streak{font-size:14px;color:var(--mute)} .streak b{color:var(--hot)}
+  h2{font-size:14px;font-weight:600;color:var(--mute);margin:18px 0 4px;display:flex;justify-content:space-between}
+  h2.late{color:var(--hot)}
+  .row{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+  .box{width:23px;height:23px;border-radius:50%;border:2px solid var(--mute);flex:none;margin-top:1px}
+  .box.on{background:var(--pri);border-color:var(--pri);color:var(--onpri);display:grid;place-items:center}
+  .box.on svg{width:14px;height:14px;stroke-width:3}
+  .t{flex:1;min-width:0;font-size:16px;line-height:1.35}
+  .t p{font-size:13.5px;color:var(--mute);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .done .t{color:var(--mute);text-decoration:line-through}
+  .thumb{width:44px;height:44px;border-radius:10px;flex:none}
+  .add{margin:10px 14px 16px;height:52px;border-radius:26px;background:var(--pri);color:var(--onpri);display:flex;align-items:center;gap:10px;padding:0 18px;font-size:16px;font-weight:500}
+  .title{font-size:25px;font-weight:700;letter-spacing:-.4px;line-height:1.2;margin:18px 0 10px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font-size:14px;background:var(--soft);border-radius:16px;padding:6px 12px}
+  .note{font-size:16px;line-height:1.55;margin:16px 0}
+  .pics{display:grid;grid-template-columns:2fr 1fr;gap:6px;height:132px}
+  .pics div{border-radius:12px}
+  .tool{border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:14px 0 18px;color:var(--ink)}
+  .big{font-size:54px;font-weight:700;letter-spacing:-2px;line-height:1}
+  .panel{background:var(--card);border-radius:16px;padding:16px;margin-top:14px}
+  .bar{height:8px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri)}
+  .cols{display:flex;align-items:flex-end;justify-content:space-between;height:96px;margin-top:12px}
+  .cols div{width:26px;text-align:center;font-size:12px;color:var(--mute)} .cols i{display:block;background:var(--pri);border-radius:5px;margin:3px 0 5px}
+  .badges{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 6px;margin-top:12px;font-size:12px;text-align:center;color:var(--mute)}
+  .badges span{display:block;font-size:26px} .off{opacity:.45}
+  .step{display:flex;align-items:center;gap:18px;font-size:16px} .step b{font-size:20px}
+</style>
+</head>
+<body>
+<div class="wall" id="wall"></div>
+<script>
+const P={search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M20 20l-4-4',chart:'M5 20V11M12 20V4M19 20v-6',plus:'M12 5v14M5 12h14',check:'M5 12l5 5 9-10',back:'M15 5l-7 7 7 7',star:'M12 4l2.5 5.2 5.5.8-4 4 1 5.6-5-2.7-5 2.7 1-5.6-4-4 5.5-.8z',more:'M12 5v.01M12 12v.01M12 19v.01',img:'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',cam:'M4 8h4l2-3h4l2 3h4v11H4zM12 10a3 3 0 1 0 0 6 3 3 0 0 0 0-6',list:'M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1',cal:'M5 6h14v14H5zM5 10h14M9 3v4M15 3v4'};
+const ic=(n,s='')=>`<svg class="i" viewBox="0 0 24 24" style="${s}" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const ring=(d,f,now)=>`<div class="day ${now?'now':''}"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="${f>=1?'var(--pri)':'none'}" stroke="var(--line)" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="var(--pri)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${94.2*Math.min(f,1)} 200" transform="rotate(-90 18 18)"/>${f>=1?'<path d="M12 18l4.500 4.500 8-9" fill="none" stroke="var(--onpri)" stroke-width="3" stroke-linecap="round"/>':''}</svg>${d}</div>`;
+const receipt='background:linear-gradient(160deg,#c9b79a 0 45%,#8d7a5d 45%)',room='background:linear-gradient(180deg,#a9c3cf 0 60%,#55707c 60%)',tile='background:linear-gradient(135deg,#d6a78a 0 50%,#a9694a 50%)';
+const row=(t,p,o={})=>`<div class="row ${o.on?'done':''}"><span class="box ${o.on?'on':''}">${o.on?ic('check'):''}</span><div class="t">${t}${p?`<p>${p}</p>`:''}</div>${o.img?`<div class="thumb" style="${o.img}"></div>`:''}${o.star?ic('star','color:var(--star);fill:var(--star);width:20px;height:20px'):''}</div>`;
+const home=`<div class="body"><div class="top"><h1>Bugün</h1>${ic('search')}${ic('chart')}${ic('more')}</div><div class="sub">26 Aralık Cumartesi</div>
+<div class="week">${ring('Pz',.8)}${ring('Pt',1)}${ring('Sa',.6)}${ring('Ça',1)}${ring('Pe',1)}${ring('Cu',.8)}${ring('Ct',.6,1)}</div>
+<div class="streak"><b>12 günlük seri</b>, bugün 3/5</div>
+<h2 class="late">Gecikmiş</h2>${row('Elektrik faturasını öde','Dün',{img:receipt})}
+<h2>Bugün</h2>${row('Sunum slaytlarını bitir','2/4 adım, açılışta müşteri örneğini anlat',{star:1})}${row('Banyo için fayans seç','3 görsel, ölçüler notta',{img:tile})}
+<h2>Tarihsiz</h2>${row('Kitabın 2. bölümünü oku')}
+<h2><span>Tamamlanan</span><span>3</span></h2>${row('Sabah koşusu','',{on:1})}</div><div class="add">${ic('plus')}Görev ekle</div>`;
+const detail=`<div class="body"><div class="top">${ic('back')}<span class="sub" style="flex:1">Kaydedildi</span>${ic('star','color:var(--star)')}${ic('more')}</div>
+<div class="title">Banyo için fayans seç</div><div class="chips"><span class="chip">Bugün</span><span class="chip">1/3 adım</span></div>
+<div class="note">Duvar 2,40 × 1,85 m, zemin 4,2 m². Fire payı ile duvara 5 m², zemine 4,7 m² al. Mat yüzey istiyoruz, parlak olan su lekesini çok gösteriyor. Usta derz renginin açık gri olmasını önerdi.</div>
+<div class="pics"><div style="${room}"></div><div style="display:grid;gap:6px"><div style="${tile}"></div><div style="${receipt}"></div></div></div>
+<h2>Adımlar</h2>${row('Duvarları ölç','',{on:1})}${row('İki mağazadan fiyat al')}${row('Numune iste')}</div>
+<div class="tool">${ic('img')}${ic('cam')}${ic('list')}${ic('cal')}</div>`;
+const days=[['Pz',4],['Pt',6],['Sa',3],['Ça',7],['Pe',5],['Cu',4],['Ct',3]];
+const stats=`<div class="body"><div class="top">${ic('back')}<h1 style="font-size:22px">İlerleme</h1></div>
+<div style="display:flex;align-items:flex-end;gap:12px;margin-top:20px"><span class="big" style="color:var(--hot)">12</span><span class="sub" style="padding-bottom:5px">günlük seri<br>en iyi 21</span></div>
+<div class="panel"><div style="display:flex;justify-content:space-between"><b>Seviye 4</b><span class="sub">120/400 XP</span></div><div class="bar"><i style="width:30%"></i></div></div>
+<div class="panel"><b>Son 7 gün</b><div class="cols">${days.map(([d,n])=>`<div>${n}<i style="height:${n*8}px"></i>${d}</div>`).join('')}</div></div>
+<div class="panel"><b>Rozetler 4/8</b><div class="badges">${[['🎯','İlk Adım'],['⭐','Mükemmel Gün'],['🔥','7 Gün Seri'],['💯','Yüzler Kulübü'],['🏆','Seviye 5',1],['📅','Aylık Usta',1],['🌟','500 Kulübü',1],['⚡','Çalışkan Arı',1]].map(b=>`<div class="${b[2]?'off':''}"><span>${b[0]}</span>${b[1]}</div>`).join('')}</div></div>
+<div class="panel step"><span style="flex:1">Günlük hedef</span><span>−</span><b>5</b><span>+</span></div></div>`;
+document.getElementById('wall').innerHTML=[['Ana ekran, açık tema','light',home],['Görev sayfası, açık tema','light',detail],['Ana ekran, koyu tema','dark',home],['İlerleme, koyu tema','dark',stats]].map(([c,t,h])=>`<figure><figcaption>${c}</figcaption><div class="phone ${t}">${h}</div></figure>`).join('');
+</script>
+</body>
+</html>
