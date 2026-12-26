@@ -1,6 +1,5 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import {
-  KeyboardAvoidingView,
   Modal,
   Pressable,
   SectionList,
@@ -13,6 +12,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { IconButton } from '../components/IconButton';
+import { KeyboardAvoider } from '../components/KeyboardAvoider';
 import { QuickAdd } from '../components/QuickAdd';
 import { SelectionBar } from '../components/SelectionBar';
 import { TaskRow } from '../components/TaskRow';
@@ -155,7 +155,7 @@ export function HomeScreen() {
 
   return (
     <SafeAreaView style={styles.screen}>
-      <KeyboardAvoidingView style={styles.screen} behavior="padding">
+      <KeyboardAvoider>
         {selection && (
           <SelectionBar
             count={selection.length}
@@ -233,7 +233,7 @@ export function HomeScreen() {
         />
         <UndoBar />
         {!selection && <QuickAdd onAdd={add} />}
-      </KeyboardAvoidingView>
+      </KeyboardAvoider>
 
       <Modal
         transparent

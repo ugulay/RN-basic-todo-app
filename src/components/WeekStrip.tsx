@@ -46,11 +46,11 @@ export function WeekStrip({
                 cx={18}
                 cy={18}
                 r={R}
-                stroke={colors.line}
+                stroke={full ? colors.pri : colors.line}
                 strokeWidth={4}
                 fill={full ? colors.pri : 'none'}
               />
-              {part > 0 && (
+              {part > 0 && !full && (
                 <Circle
                   cx={18}
                   cy={18}

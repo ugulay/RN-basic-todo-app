@@ -8,7 +8,6 @@ import React, {
 import {
   Alert,
   AppState,
-  KeyboardAvoidingView,
   Platform,
   Pressable,
   ScrollView,
@@ -37,6 +36,7 @@ import { Checkbox } from '../components/Checkbox';
 import { Chip } from '../components/Chip';
 import { IconButton } from '../components/IconButton';
 import { ImageGrid } from '../components/ImageGrid';
+import { KeyboardAvoider } from '../components/KeyboardAvoider';
 import { ScreenHeader } from '../components/ScreenHeader';
 import type { TaskDetail } from '../db/tasksRepo';
 import { createAutosaver, type SaveState } from '../domain/autosave';
@@ -272,7 +272,7 @@ export function TaskScreen() {
 
   return (
     <SafeAreaView style={styles.screen}>
-      <KeyboardAvoidingView style={styles.screen} behavior="padding">
+      <KeyboardAvoider>
         <ScreenHeader onBack={() => navigation.goBack()}>
           <Text
             style={[styles.state, saveState === 'failed' && styles.failed]}
@@ -473,7 +473,7 @@ export function TaskScreen() {
             onPress={() => setDateOpen(v => !v)}
           />
         </View>
-      </KeyboardAvoidingView>
+      </KeyboardAvoider>
     </SafeAreaView>
   );
 }
@@ -492,6 +492,7 @@ const makeStyles = (c: Colors) =>
       marginLeft: -12,
     },
     title: {
+      paddingHorizontal: 0,
       flex: 1,
       fontSize: 25,
       lineHeight: 31,
@@ -503,6 +504,7 @@ const makeStyles = (c: Colors) =>
     },
     chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 6 },
     note: {
+      paddingHorizontal: 0,
       fontSize: 16.5,
       lineHeight: 26,
       color: c.ink,
@@ -524,6 +526,7 @@ const makeStyles = (c: Colors) =>
       borderBottomColor: c.line,
     },
     stepText: {
+      paddingHorizontal: 0,
       flex: 1,
       fontSize: 16,
       color: c.ink,

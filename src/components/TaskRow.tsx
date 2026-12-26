@@ -76,9 +76,7 @@ export const TaskRow = memo(function TaskRow(props: TaskRowProps) {
             </Text>
           )}
         </View>
-        {item.important && (
-          <Icon name="star" size={20} color={colors.star} />
-        )}
+        {item.important && <Icon name="star" size={20} color={colors.star} />}
         {item.firstAttachment && (
           <Image
             source={{ uri: attachmentUri(item.firstAttachment) }}

@@ -120,6 +120,7 @@ const makeStyles = (c: Colors) =>
     },
     inputRow: { flexDirection: 'row', alignItems: 'center' },
     input: {
+      paddingHorizontal: 0,
       flex: 1,
       fontSize: 17,
       color: c.ink,
