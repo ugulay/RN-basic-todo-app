@@ -1,30 +1,55 @@
-import './src/i18n';
 import React from 'react';
-import { StatusBar } from 'react-native';
-import { NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { StatusBar, StyleSheet } from 'react-native';
+import {
+  DarkTheme,
+  DefaultTheme,
+  NavigationContainer,
+} from '@react-navigation/native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import TodoList from './src/components/TodoList';
-import StatsScreen from './src/screens/StatsScreen';
-import { Colors } from './src/styles';
+import { UnlockToast } from './src/components/UnlockToast';
+import { RootStack } from './src/navigation';
+import { MigrationGate } from './src/state/MigrationGate';
+import { ThemeProvider, useTheme } from './src/theme/ThemeProvider';
 
-const Stack = createNativeStackNavigator();
-
-const App: React.FC = () => {
+function Root() {
+  const { colors, scheme } = useTheme();
+  const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
-      <SafeAreaProvider>
-        <StatusBar barStyle="light-content" backgroundColor={Colors.background} />
-        <NavigationContainer>
-          <Stack.Navigator screenOptions={{ headerShown: false }}>
-            <Stack.Screen name="Home" component={TodoList} />
-            <Stack.Screen name="Stats" component={StatsScreen} />
-          </Stack.Navigator>
+    <>
+      <StatusBar
+        barStyle={scheme === 'dark' ? 'light-content' : 'dark-content'}
+      />
+      <MigrationGate>
+        <NavigationContainer
+          theme={{
+            ...base,
+            colors: {
+              ...base.colors,
+              background: colors.bg,
+              card: colors.bg,
+              text: colors.ink,
+            },
+          }}
+        >
+          <RootStack />
         </NavigationContainer>
+        <UnlockToast />
+      </MigrationGate>
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <GestureHandlerRootView style={styles.root}>
+      <SafeAreaProvider>
+        <ThemeProvider>
+          <Root />
+        </ThemeProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );
-};
+}
 
-export default App;
+const styles = StyleSheet.create({ root: { flex: 1 } });

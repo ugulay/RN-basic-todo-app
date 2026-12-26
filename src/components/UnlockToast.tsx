@@ -1,50 +1,54 @@
-import React, { useEffect, useRef } from 'react';
-import { Animated, Text } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { Animated, StyleSheet, Text } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BADGES } from '../achievements';
-import styles from '../styles';
-import i18n from '../i18n';
+import { useProgress } from '../hooks/useProgress';
+import i18n, { t } from '../i18n';
+import { useStyles } from '../theme/ThemeProvider';
+import type { Colors } from '../theme/tokens';
 
-export default function UnlockToast({
-  badgeId,
-  onHide,
-}: {
-  badgeId: string | null;
-  onHide: () => void;
-}) {
+/** Announces a newly unlocked badge above whichever screen is open. */
+export function UnlockToast() {
+  const styles = useStyles(makeStyles);
+  const insets = useSafeAreaInsets();
+  const { progress } = useProgress();
+  const known = useRef(progress.unlockedBadges.length);
+  const [badgeId, setBadgeId] = useState<string | null>(null);
   const anim = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    const now = progress.unlockedBadges;
+    if (now.length > known.current) {
+      setBadgeId(now[now.length - 1]);
+    }
+    known.current = now.length;
+  }, [progress.unlockedBadges]);
 
   useEffect(() => {
     if (!badgeId) {
       return;
     }
-    Animated.timing(anim, {
-      toValue: 1,
-      duration: 250,
-      useNativeDriver: true,
-    }).start();
-    const t = setTimeout(() => {
-      Animated.timing(anim, {
-        toValue: 0,
-        duration: 250,
-        useNativeDriver: true,
-      }).start(({ finished }) => {
-        if (finished) {
-          onHide();
-        }
-      });
-    }, 2500);
-    return () => clearTimeout(t);
-  }, [badgeId, anim, onHide]);
+    const move = (toValue: number) =>
+      Animated.timing(anim, { toValue, duration: 250, useNativeDriver: true });
+    move(1).start();
+    const timer = setTimeout(
+      () => move(0).start(({ finished }) => finished && setBadgeId(null)),
+      2500,
+    );
+    return () => clearTimeout(timer);
+  }, [badgeId, anim]);
 
   if (!badgeId) {
     return null;
   }
-  const badge = BADGES.find(b => b.id === badgeId);
   return (
     <Animated.View
+      pointerEvents="none"
+      accessibilityLiveRegion="polite"
       style={[
-        styles.unlockToast,
+        styles.toast,
         {
+          top: insets.top + 10,
           opacity: anim,
           transform: [
             {
@@ -57,10 +61,29 @@ export default function UnlockToast({
         },
       ]}
     >
-      <Text style={styles.unlockToastIcon}>{badge?.icon ?? '🏅'}</Text>
-      <Text style={styles.unlockToastText}>
-        {i18n.t('unlocked_badge', { name: i18n.t(`badge_${badgeId}`) })}
+      <Text style={styles.icon}>
+        {BADGES.find(b => b.id === badgeId)?.icon ?? '🏅'}
+      </Text>
+      <Text style={styles.text}>
+        {t('unlocked_badge', { name: i18n.t(`badge_${badgeId}`) })}
       </Text>
     </Animated.View>
   );
 }
+
+const makeStyles = (c: Colors) =>
+  StyleSheet.create({
+    toast: {
+      position: 'absolute',
+      left: 16,
+      right: 16,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+      padding: 14,
+      borderRadius: 16,
+      backgroundColor: c.ink,
+    },
+    icon: { fontSize: 24 },
+    text: { flex: 1, fontSize: 16, fontWeight: '600', color: c.bg },
+  });

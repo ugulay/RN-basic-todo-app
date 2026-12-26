@@ -6,12 +6,20 @@ import tr from './translations/tr.json';
 
 const i18n = new I18n({ en, tr });
 
-const locales = RNLocalize.getLocales();
+i18n.defaultLocale = 'en';
+i18n.enableFallback = true;
+i18n.locale = RNLocalize.getLocales()[0]?.languageTag ?? 'en';
 
-if (Array.isArray(locales)) {
-  i18n.locale = locales[0].languageTag;
-}
+export type TextKey = keyof typeof en;
 
-i18n.enableFallback = true; // Enable fallback translations
+export const t = (
+  key: TextKey,
+  vars?: Record<string, string | number>,
+): string => i18n.t(key, vars);
+
+/** The language actually shown, for dates that sit next to translated text. */
+export const language = i18n.locale.toLowerCase().startsWith('tr')
+  ? 'tr'
+  : 'en';
 
 export default i18n;

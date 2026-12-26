@@ -99,7 +99,9 @@ describe('streak recompute', () => {
     expect(recomputeStreak(p, '2026-06-11')).toBe(2);
   });
   it('today still 0 preserves yesterday run', () => {
-    const p = fresh({ days: { '2026-06-12': { completed: 3, goalMet: true } } });
+    const p = fresh({
+      days: { '2026-06-12': { completed: 3, goalMet: true } },
+    });
     expect(recomputeStreak(p, '2026-06-13')).toBe(1);
   });
   it('crosses month boundary', () => {

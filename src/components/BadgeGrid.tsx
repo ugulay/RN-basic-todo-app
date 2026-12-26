@@ -1,22 +1,39 @@
 import React from 'react';
-import { View, Text } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { BADGES } from '../achievements';
-import styles from '../styles';
+import i18n, { t } from '../i18n';
+import { useStyles } from '../theme/ThemeProvider';
+import type { Colors } from '../theme/tokens';
 
-export default function BadgeGrid({ unlocked }: { unlocked: string[] }) {
+export function BadgeGrid({ unlocked }: { unlocked: string[] }) {
+  const styles = useStyles(makeStyles);
   return (
-    <View style={styles.badgeGrid}>
+    <View style={styles.grid}>
       {BADGES.map(b => {
-        const on = unlocked.includes(b.id);
+        const has = unlocked.includes(b.id);
+        const name = i18n.t(`badge_${b.id}`);
         return (
-          <Text
+          <View
             key={b.id}
-            style={[styles.badgeIcon, !on && styles.badgeLocked]}
+            style={styles.badge}
+            accessible
+            accessibilityLabel={has ? name : `${name}, ${t('locked')}`}
           >
-            {b.icon}
-          </Text>
+            <Text style={[styles.icon, !has && styles.locked]}>{b.icon}</Text>
+            <Text style={[styles.name, has && styles.owned]}>{name}</Text>
+          </View>
         );
       })}
     </View>
   );
 }
+
+const makeStyles = (c: Colors) =>
+  StyleSheet.create({
+    grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 16, marginTop: 14 },
+    badge: { width: '25%', alignItems: 'center', paddingHorizontal: 2 },
+    icon: { fontSize: 28 },
+    locked: { opacity: 0.35 },
+    name: { fontSize: 13, color: c.mute, textAlign: 'center', marginTop: 4 },
+    owned: { color: c.ink },
+  });
