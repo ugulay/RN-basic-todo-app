@@ -1,7 +1,7 @@
 import { Alert, AppState } from 'react-native';
 import { act, fireEvent, waitFor } from '@testing-library/react-native';
 import { launchImageLibrary } from 'react-native-image-picker';
-import { todayKey } from '../src/progress';
+import { getProgress, todayKey } from '../src/progress';
 import type { TasksRepo } from '../src/db/tasksRepo';
 import { renderApp } from './helpers/renderApp';
 
@@ -156,4 +156,67 @@ test('deleting returns home with undo', async () => {
   await act(async () => fireEvent.press(view.getByLabelText('Delete')));
   await view.findByText('Task deleted');
   expect(await repo.list()).toEqual([]);
+});
+
+test('tapping the star does not put older text back over new typing', async () => {
+  const { view, repo, id } = await openTask(async (r, tid) => {
+    await r.saveText(tid, { title: 'fayans', note: 'Hello' });
+    await r.addSubtask(tid, 'ölç');
+  });
+  fireEvent.changeText(view.getByLabelText('Add a note'), 'Hello world');
+  fireEvent.changeText(view.getByDisplayValue('ölç'), 'ölç ve yaz');
+  await act(async () => fireEvent.press(view.getByLabelText('Important')));
+  await waitFor(async () => expect((await repo.get(id))?.important).toBe(true));
+  await act(async () => {});
+  expect(view.getByLabelText('Add a note').props.defaultValue).toBe(
+    'Hello world',
+  );
+  expect(view.getByDisplayValue('ölç ve yaz')).toBeTruthy();
+});
+
+test('starring and then completing gives and takes the same XP', async () => {
+  const { view } = await openTask();
+  await act(async () => fireEvent.press(view.getByLabelText('Important')));
+  await act(async () =>
+    fireEvent.press(view.getByLabelText('Mark done: fayans')),
+  );
+  await waitFor(() => expect(getProgress().totalXP).toBe(15));
+  await act(async () =>
+    fireEvent.press(view.getByLabelText('Mark done: fayans')),
+  );
+  await waitFor(() => expect(getProgress().totalXP).toBe(0));
+});
+
+test('the next step can be typed while the last one is being stored', async () => {
+  const { view, repo, id } = await openTask();
+  const add = repo.addSubtask;
+  let release = () => {};
+  jest.spyOn(repo, 'addSubtask').mockImplementation(async (t, title) => {
+    await new Promise<void>(r => (release = r));
+    return add(t, title);
+  });
+  const field = () => view.getByLabelText('Add a step');
+  fireEvent.changeText(field(), 'süt');
+  await act(async () => {
+    fireEvent(field(), 'submitEditing');
+  });
+  fireEvent.changeText(field(), 'ekmek');
+  await act(async () => release());
+  await waitFor(async () =>
+    expect((await repo.get(id))?.subtasks.map(s => s.title)).toEqual(['süt']),
+  );
+  expect(field().props.value).toBe('ekmek');
+});
+
+test('trying again after a failed step shows the step and Saved', async () => {
+  const { view, repo } = await openTask();
+  jest.spyOn(repo, 'addSubtask').mockRejectedValueOnce(new Error('disk full'));
+  const field = () => view.getByLabelText('Add a step');
+  fireEvent.changeText(field(), 'süt');
+  await act(async () => fireEvent(field(), 'submitEditing'));
+  expect(view.getByText('Not saved')).toBeTruthy();
+  expect(field().props.value).toBe('süt');
+  await act(async () => fireEvent.press(view.getByText('Try again')));
+  await view.findByLabelText('Mark done: süt');
+  expect(view.getByText('Saved')).toBeTruthy();
 });

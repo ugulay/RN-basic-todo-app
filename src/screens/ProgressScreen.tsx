@@ -8,6 +8,7 @@ import { IconButton } from '../components/IconButton';
 import { ScreenHeader } from '../components/ScreenHeader';
 import { useProgress } from '../hooks/useProgress';
 import i18n, { t } from '../i18n';
+import { useTasks } from '../state/TasksProvider';
 import { useStyles } from '../theme/ThemeProvider';
 import type { Colors } from '../theme/tokens';
 
@@ -16,7 +17,8 @@ const BAR_MAX = 72;
 export function ProgressScreen() {
   const styles = useStyles(makeStyles);
   const navigation = useNavigation();
-  const { stats, setDailyGoal } = useProgress();
+  const { today } = useTasks();
+  const { stats, setDailyGoal } = useProgress(today);
   const max = Math.max(1, ...stats.last7.map(d => d.completed));
 
   return (

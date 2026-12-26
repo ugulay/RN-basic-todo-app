@@ -122,6 +122,16 @@ describe('getStats + setDailyGoal', () => {
     expect(s.last7[6].isToday).toBe(true);
     expect(s.dailyGoal).toBe(3);
   });
+  it('a streak that was broken since the last visit shows 0', () => {
+    saveProgress(
+      fresh({
+        currentStreak: 5,
+        bestStreak: 5,
+        days: { '2020-01-01': { completed: 1, goalMet: false } },
+      }),
+    );
+    expect(getStats()).toMatchObject({ currentStreak: 0, bestStreak: 5 });
+  });
   it('setDailyGoal clamps 1..20', () => {
     expect(setDailyGoal(0).dailyGoal).toBe(1);
     expect(setDailyGoal(99).dailyGoal).toBe(20);

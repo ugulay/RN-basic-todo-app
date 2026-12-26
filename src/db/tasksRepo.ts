@@ -188,13 +188,17 @@ export function createTasksRepo(
       }),
 
     /** True only when the stored state actually changed. */
-    async setDone(id: string, done: boolean): Promise<boolean> {
+    /** The stored task when its state changed, null when it already was so. */
+    async setDone(
+      id: string,
+      done: boolean,
+    ): Promise<{ important: boolean } | null> {
       const changed = await db.execute(
         `UPDATE tasks SET done = ?, completed_at = ?, updated_at = ?
-         WHERE id = ? AND done <> ? RETURNING id`,
+         WHERE id = ? AND done <> ? RETURNING important`,
         [done ? 1 : 0, done ? now() : null, now(), id, done ? 1 : 0],
       );
-      return changed.length > 0;
+      return changed[0] ? { important: !!changed[0].important } : null;
     },
 
     async setImportant(id: string, important: boolean): Promise<void> {

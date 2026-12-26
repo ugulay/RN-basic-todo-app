@@ -50,6 +50,20 @@ export async function pickImages(
     .map(a => ({ uri: a.uri!, width: a.width ?? 0, height: a.height ?? 0 }));
 }
 
+/** The picker leaves its own copy of every photo in the cache. */
+async function removePickerCopies(): Promise<void> {
+  try {
+    const entries = await RNFS.readDir(RNFS.CachesDirectoryPath);
+    await Promise.all(
+      entries
+        .filter(e => e.name.startsWith('rn_image_picker_lib_temp_'))
+        .map(e => RNFS.unlink(e.path).catch(() => undefined)),
+    );
+  } catch {
+    // Only tidying up: the photo itself is already stored.
+  }
+}
+
 export async function removeFiles(names: string[]): Promise<void> {
   await Promise.all(
     names.map(n => RNFS.unlink(pathOf(n)).catch(() => undefined)),
@@ -69,10 +83,17 @@ export async function importImages(
     const id = String(uuid.v4());
     const fileName = `${id}.jpg`;
     try {
+      // The picker reports a photo it could not read as an empty file.
+      if (image.width < 0 || image.height < 0) {
+        throw new Error('unreadable picture');
+      }
       await RNFS.copyFile(
         decodeURI(image.uri).replace(/^file:\/\//, ''),
         pathOf(fileName),
       );
+      if (Number((await RNFS.stat(pathOf(fileName))).size) === 0) {
+        throw new Error('empty picture');
+      }
       await repo.addAttachment(taskId, {
         id,
         fileName,
@@ -85,6 +106,7 @@ export async function importImages(
       failed++;
     }
   }
+  await removePickerCopies();
   return { added, failed };
 }
 

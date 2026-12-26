@@ -159,7 +159,7 @@ export function getStats(): StatsView {
   }).reduce((a, b) => a + b, 0);
 
   return {
-    currentStreak: p.currentStreak,
+    currentStreak: recomputeStreak(p, today),
     bestStreak: p.bestStreak,
     level: lb.level,
     xp: p.totalXP,

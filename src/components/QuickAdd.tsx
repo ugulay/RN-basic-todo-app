@@ -8,8 +8,11 @@ import { Chip } from './Chip';
 import { IconButton } from './IconButton';
 
 export function QuickAdd({
+  hidden,
   onAdd,
 }: {
+  /** Out of sight, but what was typed is kept. */
+  hidden: boolean;
   onAdd(title: string, forToday: boolean): Promise<void>;
 }) {
   const styles = useStyles(makeStyles);
@@ -34,6 +37,9 @@ export function QuickAdd({
     }
   };
 
+  if (hidden) {
+    return null;
+  }
   if (!open) {
     return (
       <Pressable

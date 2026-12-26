@@ -11,7 +11,8 @@ import { applySchema } from '../src/db/schema';
 import { createTasksRepo } from '../src/db/tasksRepo';
 import { nodeDb } from './helpers/nodeDb';
 
-const files: Map<string, { mtime: Date }> = (RNFS as any).__files;
+const files: Map<string, { mtime: Date; size?: number }> = (RNFS as any)
+  .__files;
 const HOUR = 3600000;
 const picked = (uri: string) => ({ uri, width: 10, height: 20 });
 
@@ -61,6 +62,29 @@ test('a failed insert removes the copied file', async () => {
     failed: 1,
   });
   expect([...files.keys()]).toEqual(['/cache/a.jpg']);
+});
+
+test('an empty or unreadable picture counts as failed', async () => {
+  const { repo, id } = await setup();
+  files.set('/cache/empty.jpg', { mtime: new Date(), size: 0 });
+  expect(
+    await importImages(repo, id, [
+      picked('file:///cache/empty.jpg'),
+      { uri: 'file:///cache/a.jpg', width: -1, height: -1 },
+    ]),
+  ).toEqual({ added: 0, failed: 2 });
+  expect((await repo.get(id))!.attachments).toEqual([]);
+  expect([...files.keys()].filter(k => k.startsWith('/docs'))).toEqual([]);
+});
+
+test('copies made by the picker are removed, other cache files are not', async () => {
+  const { repo, id } = await setup();
+  const temp = '/cache/rn_image_picker_lib_temp_1.jpg';
+  files.set(temp, { mtime: new Date() });
+  await importImages(repo, id, [picked(`file://${temp}`)]);
+  expect((await repo.get(id))!.attachments).toHaveLength(1);
+  expect(files.has(temp)).toBe(false);
+  expect(files.has('/cache/a.jpg')).toBe(true);
 });
 
 test('sweep removes only old files that no task uses', async () => {

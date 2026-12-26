@@ -77,7 +77,8 @@ export function TaskScreen() {
   const [newStep, setNewStep] = useState('');
   const newStepInput = useRef<TextInput>(null);
   // Text lives outside React state: re-rendering a very long note on every
-  // key press would make typing lag.
+  // key press would make typing lag. The fields always get the draft, never
+  // the stored text: Android puts it in the field on some re-renders.
   const draft = useRef<Draft>({ title: '', note: '', steps: {}, newStep: '' });
 
   const refresh = useCallback(
@@ -124,12 +125,15 @@ export function TaskScreen() {
     if (!title) {
       return;
     }
+    // Emptied before saving, so the next step can be typed meanwhile.
     draft.current.newStep = '';
+    setNewStep('');
     try {
       await repo.addSubtask(id, title);
-      setNewStep('');
     } catch (e) {
-      draft.current.newStep = title;
+      const text = [title, draft.current.newStep].filter(Boolean).join(' ');
+      draft.current.newStep = text;
+      setNewStep(text);
       throw e;
     }
   }, [repo, id]);
@@ -142,6 +146,9 @@ export function TaskScreen() {
     } catch {
       setSaveState('failed');
       return false;
+    }
+    if (saver.isClean()) {
+      setSaveState('saved');
     }
     return saver.isClean();
   }, [saver, commitNewStep]);
@@ -241,12 +248,8 @@ export function TaskScreen() {
   };
 
   const submitStep = async () => {
-    try {
-      await commitNewStep();
-      await refresh();
-    } catch {
-      setSaveState('failed');
-    }
+    await saveAll();
+    await refresh();
   };
 
   const share = async () => {
@@ -284,7 +287,7 @@ export function TaskScreen() {
             <Pressable
               accessibilityRole="button"
               style={styles.retry}
-              onPress={saveAll}
+              onPress={() => saveAll().then(refresh)}
             >
               <Text style={styles.retryText}>{t('try_again')}</Text>
             </Pressable>
@@ -317,7 +320,7 @@ export function TaskScreen() {
               multiline
               scrollEnabled={false}
               submitBehavior="blurAndSubmit"
-              defaultValue={task.title}
+              defaultValue={draft.current.title}
               onChangeText={title => edit({ title })}
               placeholder={t('title_placeholder')}
               placeholderTextColor={colors.mute}
@@ -379,7 +382,7 @@ export function TaskScreen() {
             multiline
             scrollEnabled={false}
             textAlignVertical="top"
-            defaultValue={task.note}
+            defaultValue={draft.current.note}
             onChangeText={note => edit({ note })}
             placeholder={t('note_placeholder')}
             placeholderTextColor={colors.mute}
@@ -404,7 +407,7 @@ export function TaskScreen() {
                 multiline
                 scrollEnabled={false}
                 submitBehavior="blurAndSubmit"
-                defaultValue={step.title}
+                defaultValue={draft.current.steps[step.id] ?? step.title}
                 onChangeText={title =>
                   edit({ steps: { ...draft.current.steps, [step.id]: title } })
                 }

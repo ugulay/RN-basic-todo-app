@@ -54,7 +54,7 @@ export function HomeScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootParams>>();
   const { tasks, today, repo, reload, toggleDone, setDoneMany, trash } =
     useTasks();
-  const { progress, stats } = useProgress();
+  const { progress, stats } = useProgress(today);
 
   const [showDone, setShowDone] = useState(false);
   const [selection, setSelection] = useState<string[] | null>(null);
@@ -165,8 +165,10 @@ export function HomeScreen() {
             }
             onComplete={completeSelected}
             onDelete={() => {
-              trash(selection);
-              setSelection(null);
+              if (selection.length > 0) {
+                trash(selection);
+                setSelection(null);
+              }
             }}
           />
         )}
@@ -232,7 +234,7 @@ export function HomeScreen() {
           )}
         />
         <UndoBar />
-        {!selection && <QuickAdd onAdd={add} />}
+        <QuickAdd hidden={!!selection} onAdd={add} />
       </KeyboardAvoider>
 
       <Modal

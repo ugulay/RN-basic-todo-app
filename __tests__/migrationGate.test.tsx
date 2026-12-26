@@ -36,6 +36,11 @@ beforeEach(() => {
 });
 afterEach(() => jest.restoreAllMocks());
 
+beforeEach(() => {
+  // Failures are provoked on purpose here.
+  jest.spyOn(console, 'warn').mockImplementation(() => {});
+});
+
 test('shows no list until old tasks are in place', async () => {
   storage.set('k1', legacyTask('eski görev'));
   const view = ui();

@@ -87,9 +87,9 @@ export function TasksProvider({
     }
     const setDoneMany = async (ids: string[], done: boolean) => {
       for (const id of ids) {
-        if (await repo.setDone(id, done)) {
-          const important = tasks.find(x => x.id === id)?.important ?? false;
-          recordCompletion(done ? 1 : -1, { important });
+        const changed = await repo.setDone(id, done);
+        if (changed) {
+          recordCompletion(done ? 1 : -1, changed);
         }
       }
       await reload();

@@ -147,3 +147,50 @@ test('completing a task moves it to completed and counts for today', async () =>
   await view.findByLabelText('Completed, 1');
   expect(view.getByText(/1\/3 today/)).toBeTruthy();
 });
+
+test('a half-typed task survives selecting', async () => {
+  const { view } = await renderApp(async repo => {
+    await repo.create('bir', null);
+  });
+  fireEvent.press(view.getByLabelText('Add task'));
+  fireEvent.changeText(
+    view.getByPlaceholderText('What needs doing?'),
+    'yarım kalan',
+  );
+  fireEvent(view.getByText('bir'), 'longPress');
+  expect(view.queryByPlaceholderText('What needs doing?')).toBeNull();
+  fireEvent.press(view.getByLabelText('Cancel'));
+  expect(view.getByPlaceholderText('What needs doing?').props.value).toBe(
+    'yarım kalan',
+  );
+});
+
+test('deleting with nothing selected does nothing', async () => {
+  const { view, repo } = await renderApp(async r => {
+    await r.create('bir', null);
+  });
+  fireEvent.press(view.getByLabelText('More options'));
+  fireEvent.press(view.getByText('Select tasks'));
+  await act(async () => fireEvent.press(view.getByLabelText('Delete')));
+  expect(view.queryByText('Undo')).toBeNull();
+  expect(await repo.list()).toHaveLength(1);
+});
+
+test('the count of the day starts again after midnight', async () => {
+  const start = new Date(2026, 5, 10, 23, 0);
+  jest.useFakeTimers({ now: start, doNotFake: ['setImmediate', 'nextTick'] });
+  try {
+    const { view } = await renderApp(async repo => {
+      await repo.create('bir', null);
+    });
+    await act(async () =>
+      fireEvent.press(view.getByLabelText('Mark done: bir')),
+    );
+    await waitFor(() => expect(view.getByText(/1\/3 today/)).toBeTruthy());
+    jest.setSystemTime(new Date(2026, 5, 11, 8, 0));
+    await act(async () => jest.advanceTimersByTime(61000));
+    expect(view.getByText(/0\/3 today/)).toBeTruthy();
+  } finally {
+    jest.useRealTimers();
+  }
+});

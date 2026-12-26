@@ -81,10 +81,10 @@ test('setDone reports only real changes and tracks completion time', async () =>
   const { repo, tick } = await setup();
   const id = await repo.create('t', null);
   tick(5);
-  expect(await repo.setDone(id, true)).toBe(true);
-  expect(await repo.setDone(id, true)).toBe(false);
+  expect(await repo.setDone(id, true)).toEqual({ important: false });
+  expect(await repo.setDone(id, true)).toBeNull();
   expect((await repo.get(id))?.completedAt).toBe(1005);
-  expect(await repo.setDone(id, false)).toBe(true);
+  expect(await repo.setDone(id, false)).toEqual({ important: false });
   expect((await repo.get(id))?.completedAt).toBeNull();
 });
 

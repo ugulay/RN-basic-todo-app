@@ -4,7 +4,12 @@ import 'react-native-gesture-handler/jestSetup';
 // Mock device localization so i18n can resolve a locale during tests.
 jest.mock('react-native-localize', () => ({
   getLocales: () => [
-    { countryCode: 'US', languageTag: 'en-US', languageCode: 'en', isRTL: false },
+    {
+      countryCode: 'US',
+      languageTag: 'en-US',
+      languageCode: 'en',
+      isRTL: false,
+    },
   ],
   findBestLanguageTag: () => ({ languageTag: 'en-US', isRTL: false }),
 }));
@@ -41,7 +46,9 @@ jest.mock('@op-engineering/op-sqlite', () => ({
     const { DatabaseSync } = require('node:sqlite');
     const raw = new DatabaseSync(':memory:');
     return {
-      execute: async (sql, params = []) => ({ rows: raw.prepare(sql).all(...params) }),
+      execute: async (sql, params = []) => ({
+        rows: raw.prepare(sql).all(...params),
+      }),
     };
   }),
 }));
@@ -53,14 +60,24 @@ jest.mock('@dr.pogodin/react-native-fs', () => {
   return {
     __files: files,
     DocumentDirectoryPath: '/docs',
+    CachesDirectoryPath: '/cache',
+    stat: jest.fn(async p => {
+      const f = files.get(strip(p));
+      if (!f) {
+        throw new Error('ENOENT');
+      }
+      return { size: f.size ?? 1 };
+    }),
     mkdir: jest.fn(async () => {}),
     copyFile: jest.fn(async (from, to) => {
       if (!files.has(strip(from))) {
         throw new Error('ENOENT');
       }
-      files.set(strip(to), { mtime: new Date() });
+      files.set(strip(to), { ...files.get(strip(from)), mtime: new Date() });
     }),
-    exists: jest.fn(async p => files.has(strip(p)) || strip(p) === '/docs/attachments'),
+    exists: jest.fn(
+      async p => files.has(strip(p)) || strip(p) === '/docs/attachments',
+    ),
     unlink: jest.fn(async p => {
       if (!files.delete(strip(p))) {
         throw new Error('ENOENT');
